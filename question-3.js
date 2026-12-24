@@ -109,15 +109,18 @@ async function getUsers() {
     try {
         const response = await fetch(
         'https://jsonplaceholder.typicode.com/users'); // 2. Endpoint ที่ใช้ดึงข้อมูล User ✅
-        const user = await response.json(); 
-        
-        console.log(user);
+        const users = await response.json(); // 3. แปลง JSON ให้เป็น Object ก่อน จะได้เอาไปใช้ต่อได้ ✅
+
+        // 4. เอาแค่ชื่อที่ยาวมากกว่า 17 ตัวอักษร ✅
+        const longNames = users
+          .map((user) => user.name)  // ใช้ map เพราะต้องการแค่ชื่อ อย่างอื่นไม่เอา
+          .filter((name) => name.length > 17);  // ใช้ filter เพราะต้องการคัดชื่อที่ยาวเกิน 17 ตัว (เว้นวรรคก็นับ)
+
+        // 5. Console ✅
+        console.log(longNames);
     } catch (error) {
         console.log('Something went wrong:', error.message);
     }
-    }
+}
 
 getUsers();
-
-
-//ตีโจทย์ไม่ได้แล้วคั้บ งงมากๆ😭
